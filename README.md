@@ -1,30 +1,37 @@
-# Ayanami Bot Discord
+# Ayanami Bot
 
-O Ayanami Bot é um bot Discord simples que envia uma imagem quando mencionado em algum lugar do servidor. Ele foi desenvolvido como exemplo, utilizando imagens da personagem Rey Ayanami, mas você pode substituir as imagens na pasta "imagens" por qualquer outra coisa que desejar.
+[![Testes](https://github.com/Yashirof/ayanami-bot-discord/actions/workflows/testes.yml/badge.svg)](https://github.com/Yashirof/ayanami-bot-discord/actions/workflows/testes.yml)
 
-## Funcionalidades
+Bot de Discord que responde com uma imagem quando alguém o menciona. O sorteio só repete uma imagem depois que todas saíram.
 
-- O bot aguarda ser mencionado em um canal do servidor.
-- Após ser mencionado, o bot seleciona aleatoriamente uma imagem da pasta "imagens".
-- Em seguida, o bot envia a imagem selecionada no canal onde foi mencionado.
+- Mencione o bot em qualquer canal, ou use `/imagem`
+- Para usar outras imagens, troque os arquivos da pasta `images` (JPG, PNG, GIF ou WebP)
 
-## Configuração
+## Como rodar
 
-Para configurar e executar o Ayanami Bot em seu servidor Discord, siga as instruções abaixo:
+Precisa do Python 3.11 ou mais novo.
 
-1. Certifique-se de ter o Python instalado em sua máquina. Você pode baixá-lo em https://www.python.org (versão 3.7 ou superior recomendada).
-2. Clone o repositório do bot em sua máquina local:
-3. adicone o token 
+```bash
+git clone https://github.com/Yashirof/ayanami-bot-discord ayanami-bot-discord
+cd ayanami-bot-discord
+python3 -m venv .venv
+source .venv/bin/activate   # no Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env        # preencha o arquivo .env
+python main.py
+```
 
-Uso
-Para usar o bot, mencione-o em um canal do servidor com a seguinte sintaxe
+Ao convidar o bot, marque os escopos `bot` e `applications.commands` e as permissões *Ver canais*, *Enviar mensagens* e *Anexar arquivos*. O bot não lê o conteúdo das outras mensagens.
 
-@nomedoseubot
+## Testes
 
-O bot selecionará aleatoriamente uma imagem da pasta imagens e a enviará no canal onde foi mencionado.
+```bash
+pip install pytest
+python -m pytest
+```
 
-Personalização
-Você pode personalizar o Ayanami Bot fazendo as seguintes alterações:
+Projeto de fã. A personagem e as imagens pertencem aos seus autores.
 
-Adicionar ou remover imagens na pasta imagens para que o bot envie outras imagens além das fornecidas.
+## Créditos
 
+A primeira versão teve commits de Julie Suzuya.
